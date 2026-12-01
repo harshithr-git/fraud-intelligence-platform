@@ -83,12 +83,14 @@ Column names are kept exactly as in the raw data. For example, `id-01` in the te
 | Train transactions | 590,540 (matches Bronze) |
 | Train identity rows | 144,233 |
 | Identity coverage | 24.42% of transactions |
-| Orphan identity rows | TBD (2A) |
-| `TransactionID` unique, no nulls | TBD (1A) |
-| Train/test ID overlap | TBD (3A) |
-| Test starts after train ends | TBD (3B) |
+| Orphan identity rows | 0 |
+| `TransactionID` null IDs | 0 (uniqueness: confirm with 1A) |
+| Train/test ID overlap | 0 |
+| Test starts after train ends | Yes. Train ends at 15,811,131, test starts at 18,403,224 (about 30-day gap) |
+| Train span / test span | about 182 days / about 183 days |
+| Cardinality | ProductCD 5, card4 4, card6 4, DeviceType 2, P_emaildomain 59, DeviceInfo 1,786 |
 | Raw columns stored as text | TBD (Query 0) |
-| Missing values encoded as | TBD (4B-check) |
+| Missing values encoded as | Likely SQL NULL (confirm with 4B-check) |
 
 ### Issues found and fixes
 
