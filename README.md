@@ -109,20 +109,9 @@ Column names are kept exactly as in the raw data. For example, `id-01` in the te
 - Do not copy all Bronze/Silver Parquet into PostgreSQL. Keep the large feature tables in Parquet, and keep only modelled, queryable tables in Postgres.
 - Silver cleaning: `NULLIF(col, 'NaN')` and proper type casts (to be confirmed by 4B-check).
 
-### How to run
-
-1. Open `notebooks/eda_data_modelling.sql` in VS Code (SQLTools, connection `fdp_postgres` / `fraud_db`).
-2. Select one query at a time and run it with "Run on selection".
-3. Record the outputs in the Findings table above.
 
 
-## How to Run
-
-```fish
-source .venv/bin/activate.fish
-python src/processing/spark_job.py
-```
-
+    
 ## Dataset
 
 [IEEE-CIS Fraud Detection](https://www.kaggle.com/c/ieee-fraud-detection) (Kaggle). Place the CSVs in `data/raw/`.

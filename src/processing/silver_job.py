@@ -1,5 +1,6 @@
 from pathlib import Path
 from pyspark.sql import SparkSession, functions as F
+from src.database.pipeline_log import init_tables, log_stage
 
 ROOT = Path(__file__).resolve().parents[2]
 BRONZE = ROOT / "data" / "bronze"
@@ -65,4 +66,21 @@ if __name__ == "__main__":
     for split in ["train", "test"]:
         bronze_rows, out = build_silver(spark, split)
         validate(spark, split, bronze_rows, out)
+
+    init_tables()
+
+    rows_in = (
+        spark.read.parquet(str(BRONZE / "train_transaction")).count()
+        + spark.read.parquet(str(BRONZE / "test_transaction")).count()
+    )
+    rows_out = (
+        spark.read.parquet(str(SILVER / "silver_train")).count()
+        + spark.read.parquet(str(SILVER / "silver_test")).count()
+    )
+
+    if rows_in == rows_out:
+        log_stage("silver", "success", rows_in, rows_out)
+    else:
+        log_stage("silver", "failed", rows_in, rows_out, "row count mismatch")
+
     spark.stop()
