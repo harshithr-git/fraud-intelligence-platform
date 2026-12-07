@@ -15,12 +15,8 @@ st.set_page_config(page_title="Pipeline Monitor", layout="wide")
 
 
 def get_conn():
-    # Cloud: use the secret. Local: use your existing .env connection.
-    try:
-        if "db_url" in st.secrets:
-            return psycopg2.connect(st.secrets["db_url"])
-    except Exception:
-        pass
+    if "db_url" in st.secrets:
+        return psycopg2.connect(st.secrets["db_url"])
     return get_connection()
 
 
