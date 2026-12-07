@@ -32,4 +32,10 @@ models/*.joblib
 .vscode/
 
 # Logs
-*.log
+*.log.env
+.streamlit/secrets.toml
+data/
+mlruns/
+*.parquet
+*.csv
+.venv/
