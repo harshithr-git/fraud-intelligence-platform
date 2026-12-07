@@ -66,13 +66,13 @@ counts = latest[latest["stage"].isin(STAGES)].dropna(subset=["rows_out"])
 if not counts.empty:
     fig = px.bar(counts, x="stage", y="rows_out", text="rows_out",
                  category_orders={"stage": STAGES})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 # 3. Data quality checks
 st.subheader("Data quality checks")
 dq = latest[latest["stage"].str.startswith("dq_")][["stage", "status", "error_message", "run_time"]]
 dq = dq.rename(columns={"error_message": "value"})
-st.dataframe(dq, use_container_width=True, hide_index=True)
+st.dataframe(dq, width="stretch", hide_index=True)
 
 # 4. Errors
 st.subheader("Failed runs")
@@ -85,7 +85,7 @@ failed = query("""
 if failed.empty:
     st.success("No failed pipeline runs.")
 else:
-    st.dataframe(failed, use_container_width=True, hide_index=True)
+    st.dataframe(failed, width="stretch", hide_index=True)
 
 # 5. Run history
 st.subheader("Run history")
@@ -95,7 +95,7 @@ history = query("""
     WHERE stage NOT LIKE 'dq_%'
     ORDER BY id DESC LIMIT 50
 """)
-st.dataframe(history, use_container_width=True, hide_index=True)
+st.dataframe(history, width="stretch", hide_index=True)
 
 # 6. Warehouse KPIs
 st.subheader("Warehouse")
@@ -110,5 +110,5 @@ by_product = query("""
     ORDER BY fraud_pct DESC
 """)
 st.plotly_chart(px.bar(by_product, x="product_cd", y="fraud_pct", title="Fraud rate (%) by product"),
-                use_container_width=True)
+                width="stretch")
 
