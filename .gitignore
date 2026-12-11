@@ -1,41 +1,35 @@
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 
-# Environment variables
+# Secrets
 .env
+.streamlit/secrets.toml
 
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Data files
+# Data (keep folder structure)
 data/raw/*
 data/bronze/*
 data/silver/*
 data/gold/*
-
-# Keep folder structure
 !data/raw/.gitkeep
 !data/bronze/.gitkeep
 !data/silver/.gitkeep
 !data/gold/.gitkeep
+*.parquet
+*.csv
 
-# Model artifacts
+# ML artifacts
+mlruns/
 models/*.pkl
 models/*.joblib
 
-# IDE
+# IDE and logs
 .vscode/
-
-# Logs
-*.log.env
-.streamlit/secrets.toml
-data/
-mlruns/
-*.parquet
-*.csv
-.venv/
+*.log

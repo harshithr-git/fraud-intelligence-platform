@@ -1,6 +1,7 @@
-
-pyspark
-pandas
-pyarrow
+pyspark==4.3.0
+pandas>=2.2
+pyarrow>=15.0
+psycopg2-binary>=2.9
+python-dotenv>=1.0
 jupyterlab
 ipykernel
